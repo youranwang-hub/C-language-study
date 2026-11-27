@@ -1,0 +1,9 @@
+# Local teaching script and generated checks
+**/teacher-notes.md
+output/
+__pycache__/
+*.pyc
+*.exe
+
+# Temporary repository inspection folder
+.repo-sync/

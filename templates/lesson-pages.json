@@ -1,0 +1,9 @@
+{
+  "pages": [
+    {"title": "一个问题", "code": ["int a = 10;", "int *p = &a;"]},
+    {"title": "两段代码对照", "columns": [
+      {"x": 58, "code": ["/* left */", "int a = 1;"]},
+      {"x": 500, "code": ["/* right */", "int b = 2;"]}
+    ]}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "pages": [
+    {"title": "5.1  两个 swap，为什么结果不同？", "columns": [
+      {"x": 58, "code": ["void swap_value(int x, int y) {", "    int t = x;", "    x = y;", "    y = t;", "}", "", "swap_value(a, b);"]},
+      {"x": 500, "code": ["void swap_pointer(int *x, int *y) {", "    int t = *x;", "    *x = *y;", "    *y = t;", "}", "", "swap_pointer(&a, &b);"]}
+    ]},
+    {"title": "变量的值在哪里？", "code": ["int a = 10;", "printf(\"%d\", a);", "printf(\"%zu\", sizeof(a));"]},
+    {"title": "变量的值和地址", "code": ["int a = 10;", "printf(\"a = %d\\n\", a);", "printf(\"&a = %p\\n\", (void *)&a);"]},
+    {"title": "地址也能被保存", "code": ["int a = 10;", "int *p = &a;", "printf(\"p = %p\\n\", (void *)p);", "printf(\"&p = %p\\n\", (void *)&p);"]},
+    {"title": "通过地址访问对象", "code": ["int a = 10;", "int *p = &a;", "printf(\"%d\\n\", *p);", "*p = 20;", "printf(\"%d\\n\", a);"]},
+    {"title": "改指针，还是改对象？", "code": ["int a = 10, b = 20;", "int *p = &a;", "*p = 30;", "p = &b;", "*p = 40;", "printf(\"%d %d\\n\", a, b);"]},
+    {"title": "两个指针指向同一个对象", "code": ["int a = 10;", "int *p = &a;", "int *q = p;", "*q = 20;", "printf(\"%d %d %d\\n\", a, *p, *q);"]},
+    {"title": "画图，不运行代码", "code": ["int a = 1, b = 2;", "int *p = &a, *q = p;", "p = &b;", "*q = 3;", "*p = *q + 1;", "printf(\"%d %d\\n\", a, b);"]}
+  ]
+}
