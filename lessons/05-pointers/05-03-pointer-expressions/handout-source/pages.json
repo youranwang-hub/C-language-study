@@ -1,0 +1,11 @@
+{
+  "pages": [
+    {"title":"5.3  三种写法，谁先变化？", "code":["*p++","(*p)++","*++p"]},
+    {"title":"先搭一张安全的内存图", "code":["int data[] = {10, 20, 30};","int *slot[] = {data, data + 1, data + 2};","int **p = slot;"]},
+    {"title":"*p++：先用，再移动 p", "code":["int **p = slot;","int *r = *p++;","printf(\"%d %d\\n\", *r, **p);"]},
+    {"title":"(*p)++：移动 slot[0]", "code":["int **p = slot;","int *old = (*p)++;","printf(\"%d %d\\n\", *old, **p);"]},
+    {"title":"*++p：先移动 p，再取值", "code":["int **p = slot;","int *r = *++p;","printf(\"%d %d\\n\", *r, **p);"]},
+    {"title":"括号决定谁自增", "code":["*p++    /* *(p++) */","(*p)++  /* (*p)++ */","*++p    /* *(++p) */"]},
+    {"title":"不运行，画图判断", "code":["int data[] = {4, 5, 6};","int *slot[] = {data, data + 1};","int **p = slot;","int *r = (*p)++;","p++;","printf(\"%d %d %d\\n\", *r, *slot[0], **p);"]}
+  ]
+}
