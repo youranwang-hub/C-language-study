@@ -6,6 +6,8 @@
     {"title":"&p 又是谁的地址？", "code":["int a = 10;","int *p = &a;","printf(\"p  = %p\\n\", (void *)p);","printf(\"&p = %p\\n\", (void *)&p);"]},
     {"title":"改 p 与改 *p", "code":["int a = 10, b = 20;","int *p = &a;","*p = 30;","p = &b;","*p = 40;","printf(\"%d %d\\n\", a, b);"]},
     {"title":"三个表达式的类型", "code":["int a = 10;","int *p = &a;","/* p: int * */","/* *p: int */","/* &p: int ** */"]},
-    {"title":"先画图，再判断", "code":["int x = 3, y = 7;","int *p = &x;","int **q = &p;","p = &y;","*p = 9;","printf(\"%d %d %d\\n\", x, y, **q);"]}
+    {"title":"先画图，再判断", "code":["int x = 3, y = 7;","int *p = &x;","int **q = &p;","p = &y;","*p = 9;","printf(\"%d %d %d\\n\", x, y, **q);"]},
+    {"title":"单选题：谁指向 p？", "prompt":"已知下面的声明，哪一项的类型是 int **？", "code":["int a = 10;", "int *p = &a;"], "options":["A. p", "B. *p", "C. &p", "D. &a"]},
+    {"title":"填空题：补齐间接访问", "prompt":"只填一个表达式，让程序打印 10。", "code":["int a = 10;", "int *p = &a;", "int **q = ______;", "printf(\"%d\\n\", **q);"]}
   ]
 }

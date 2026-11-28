@@ -6,6 +6,9 @@
     {"title":"(*p)++：移动 slot[0]", "code":["int **p = slot;","int *old = (*p)++;","printf(\"%d %d\\n\", *old, **p);"]},
     {"title":"*++p：先移动 p，再取值", "code":["int **p = slot;","int *r = *++p;","printf(\"%d %d\\n\", *r, **p);"]},
     {"title":"括号决定谁自增", "code":["*p++    /* *(p++) */","(*p)++  /* (*p)++ */","*++p    /* *(++p) */"]},
-    {"title":"不运行，画图判断", "code":["int data[] = {4, 5, 6};","int *slot[] = {data, data + 1};","int **p = slot;","int *r = (*p)++;","p++;","printf(\"%d %d %d\\n\", *r, *slot[0], **p);"]}
+    {"title":"不运行，画图判断", "code":["int data[] = {4, 5, 6};","int *slot[] = {data, data + 1};","int **p = slot;","int *r = (*p)++;","p++;","printf(\"%d %d %d\\n\", *r, *slot[0], **p);"]},
+    {"title":"单选题：究竟谁自增？", "prompt":"哪一个表达式会修改 slot[0] 保存的地址？", "code":["int data[] = {1, 2};", "int *slot[] = {data, data + 1};", "int **p = slot;"], "options":["A. *p++", "B. (*p)++", "C. *++p", "D. 三者都会"]},
+    {"title":"改错题：别越过数组", "prompt":"这段代码哪里越界？只修改 p 的初始值。", "code":["int data[] = {1, 2, 3};", "int *slot[] = {data, data + 1, data + 2};", "int **p = slot + 2;", "int *r = *++p;", "printf(\"%d\\n\", *r);"]},
+    {"title":"判断题：相同输出，相同状态？", "prompt":"P3 与 P4 都输出 10 20，结束后 p 和 slot[0] 的状态相同。", "options":["A. 对", "B. 错"]}
   ]
 }

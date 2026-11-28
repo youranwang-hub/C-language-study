@@ -1,6 +1,7 @@
 {
   "pages": [
     {"title": "一个问题", "code": ["int a = 10;", "int *p = &a;"]},
+    {"title": "选择题", "prompt": "哪一种说法正确？", "code": ["int a = 10;", "int *p = &a;"], "options": ["A. 选项一", "B. 选项二"]},
     {"title": "两段代码对照", "columns": [
       {"x": 58, "code": ["/* left */", "int a = 1;"]},
       {"x": 500, "code": ["/* right */", "int b = 2;"]}
