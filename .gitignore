@@ -1,5 +1,7 @@
 # Local teaching script and generated checks
 **/teacher-notes.md
+**/handout-source/pages.json
+**/outline.md
 output/
 __pycache__/
 *.pyc
