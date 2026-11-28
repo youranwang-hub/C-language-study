@@ -1,8 +1,9 @@
 {
   "pages": [
-    {"title": "一个问题", "code": ["int a = 10;", "int *p = &a;"]},
+    {"section": "知识导入", "title": "本节核心概念", "concepts": ["用一两句话建立整体认识。"], "code": ["int a = 10;"]},
+    {"section": "知识点 1", "title": "一个小知识点", "concepts": ["预制一句准确的解释。"], "code": ["int *p = &a;"]},
     {"title": "选择题", "prompt": "哪一种说法正确？", "code": ["int a = 10;", "int *p = &a;"], "options": ["A. 选项一", "B. 选项二"]},
-    {"title": "两段代码对照", "columns": [
+    {"section": "课堂练习", "title": "两段代码对照", "columns": [
       {"x": 58, "code": ["/* left */", "int a = 1;"]},
       {"x": 500, "code": ["/* right */", "int b = 2;"]}
     ]}

@@ -1,4 +1,4 @@
-"""Render a white, code-first 16:9 lecture handout from editable JSON."""
+"""Render a white 16:9 lecture handout from editable JSON."""
 import argparse
 import json
 from pathlib import Path
@@ -15,12 +15,19 @@ def build(source, output, chinese_font, code_font):
         page.insert_font(fontname="code", fontfile=str(code_font))
         page.draw_rect(page.rect, color=None, fill=(1, 1, 1))
         page.insert_text((54, 64), content["title"], fontname="zh", fontsize=24, color=(0.1, 0.1, 0.1))
+        if content.get("section"):
+            page.insert_text((795, 62), content["section"], fontname="zh", fontsize=12, color=(0.45, 0.45, 0.45))
+        y0 = 112
+        for concept in content.get("concepts", []):
+            page.insert_text((58, y0), concept, fontname="zh", fontsize=18, color=(0.13, 0.13, 0.13))
+            y0 += 33
         if content.get("prompt"):
-            page.insert_text((58, 120), content["prompt"], fontname="zh", fontsize=19, color=(0.1, 0.1, 0.1))
+            page.insert_text((58, y0), content["prompt"], fontname="zh", fontsize=19, color=(0.1, 0.1, 0.1))
+            y0 += 44
         columns = content.get("columns", [{"x": 58, "code": content.get("code", [])}])
-        last_y = 122
+        last_y = y0
         for column in columns:
-            y = column.get("y", 166 if content.get("prompt") else 122)
+            y = column.get("y", y0)
             for line in column["code"]:
                 page.insert_text((column["x"], y), line, fontname="code", fontsize=18, color=(0.08, 0.08, 0.08))
                 y += 31
