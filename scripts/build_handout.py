@@ -26,11 +26,13 @@ def build(source, output, chinese_font, code_font):
             y0 += 44
         columns = content.get("columns", [{"x": 58, "code": content.get("code", [])}])
         last_y = y0
+        code_size = content.get("code_size", 18)
+        line_step = content.get("line_step", 31)
         for column in columns:
             y = column.get("y", y0)
             for line in column["code"]:
-                page.insert_text((column["x"], y), line, fontname="code", fontsize=18, color=(0.08, 0.08, 0.08))
-                y += 31
+                page.insert_text((column["x"], y), line, fontname="code", fontsize=code_size, color=(0.08, 0.08, 0.08))
+                y += line_step
             last_y = max(last_y, y)
         for option in content.get("options", []):
             page.insert_text((58, last_y + 8), option, fontname="zh", fontsize=17, color=(0.1, 0.1, 0.1))
