@@ -1,0 +1,14 @@
+{
+  "pages": [
+    {"title":"3.1  为什么需要数组？", "prompt":"五个成绩，怎样用一个循环处理？", "code":["int score[] = {78, 85, 92, 66, 89};", "int total = 0;", "for (int i = 0; i < 5; ++i)", "    total += score[i];", "printf(\"%d\\n\", total);"]},
+    {"title":"声明、长度与初始化", "code":["int a[5] = {10, 20};", "int b[] = {3, 4, 5};", "printf(\"%d %d %d\\n\", a[0], a[2], b[2]);"]},
+    {"title":"数组元素怎样排列？", "prompt":"画出 a[0]、a[1]、a[2] 的内存格。", "code":["int a[] = {10, 20, 30};", "printf(\"%d %d\\n\", a[0], a[2]);"]},
+    {"title":"下标从 0 开始，边界到哪里？", "prompt":"下面哪一行不能访问数组元素？", "code":["int a[3] = {10, 20, 30};", "int x = a[0];", "int y = a[2];", "int z = a[3];"]},
+    {"title":"遍历：循环边界怎么写？", "code":["int a[] = {10, 20, 30};", "int sum = 0;", "for (int i = 0; i < 3; ++i) {", "    sum += a[i];", "}", "printf(\"%d\\n\", sum);"]},
+    {"title":"sizeof 能求数组长度吗？", "code":["int a[] = {10, 20, 30};", "size_t n = sizeof a / sizeof a[0];", "printf(\"%zu\\n\", n);"]},
+    {"title":"改错题：数组能整体赋值吗？", "prompt":"下面哪一句无法通过编译？怎样逐个复制？", "code":["int a[3] = {1, 2, 3};", "int b[3];", "b = a;"]},
+    {"title":"数组传给函数，长度去哪了？", "code":["void show(const int a[], size_t n) {", "    for (size_t i = 0; i < n; ++i)", "        printf(\"%d \", a[i]);", "}", "int x[] = {10, 20, 30};", "show(x, sizeof x / sizeof x[0]);"]},
+    {"title":"二维数组如何排列？", "code":["int a[2][3] = {{1, 2, 3}, {4, 5, 6}};", "printf(\"%d %d\\n\", a[0][2], a[1][0]);", "for (int i = 0; i < 2; ++i)", "    for (int j = 0; j < 3; ++j)", "        printf(\"%d \", a[i][j]);"]},
+    {"title":"下一站：字符数组与字符串", "prompt":"为什么 sizeof s 不等于看到的字母个数？", "code":["char s[] = \"abc\";", "printf(\"%zu\\n\", sizeof s);"]}
+  ]
+}
